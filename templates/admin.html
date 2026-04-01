@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Admin Dashboard</title>
+</head>
+<body>
+    <div class="form-page">
+        <div class="admin-shell">
+            <div class="admin-header-card">
+                <div>
+                    <a class="back-link" href="{{ url_for('home') }}">← Back to home</a>
+                    <span class="eyebrow">Admin dashboard</span>
+                    <h2>Attendance Manager</h2>
+                    <p>Logged in as <strong>{{ admin_user }}</strong>. Tick each person who is present, then save the row.</p>
+                </div>
+
+                <form action="{{ url_for('admin_logout') }}" method="POST">
+                    <button type="submit" class="save-button">Log out</button>
+                </form>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span>Total bookings</span>
+                    <strong>{{ totals.total }}</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Present</span>
+                    <strong>{{ totals.present }}</strong>
+                </div>
+                <div class="stat-card">
+                    <span>Not yet marked</span>
+                    <strong>{{ totals.absent }}</strong>
+                </div>
+            </div>
+
+            <div class="table-card">
+                {% if bookings %}
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Phone</th>
+                                <th>Visitor</th>
+                                <th>Payment</th>
+                                <th>Status</th>
+                                <th>Update</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for booking in bookings %}
+                                <tr>
+                                    <td>{{ booking['name'] }}</td>
+                                    <td>{{ booking['phone'] }}</td>
+                                    <td>
+                                        {% if booking['visitor_type'] == 'first_time' %}
+                                            First-time visitor
+                                        {% elif booking['visitor_type'] == 'returning' %}
+                                            Returning visitor
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if booking['payment_method'] == 'cash' %}
+                                            Cash
+                                        {% elif booking['payment_method'] == 'card' %}
+                                            Card
+                                        {% else %}
+                                            —
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        <span class="status-pill {{ 'status-yes' if booking['arrived'] else 'status-no' }}">
+                                            {{ 'Present' if booking['arrived'] else 'Not marked' }}
+                                        </span>
+                                    </td>
+                                    <td>
+                                        <form action="{{ url_for('update_booking', booking_id=booking['id']) }}" method="POST" class="inline-update-form">
+                                            <label class="checkbox-field">
+                                                <input type="checkbox" name="arrived" {% if booking['arrived'] %}checked{% endif %}>
+                                                Present
+                                            </label>
+                                            <label class="checkbox-field">
+                                                <input type="checkbox" name="paid" {% if booking['paid'] %}checked{% endif %}>
+                                                Paid
+                                            </label>
+                                            <button type="submit" class="save-button">Save</button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <p class="empty-state">No bookings have been submitted yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

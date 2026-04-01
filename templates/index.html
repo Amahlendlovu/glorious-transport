@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Church Bus Booking</title>
+</head>
+<body>
+    <div class="container">
+        <div class="hero-panel">
+            <h1>Church Bus Booking</h1>
+            <p>Reserve your seat in seconds and travel to service in comfort, community, and peace of mind.</p>
+
+            <div class="button-row">
+                <a class="cta-button" href="{{ url_for('booking') }}">Book a Seat</a>
+                <a class="cta-button button-secondary" href="{{ url_for('admin_login') }}">Admin Login</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

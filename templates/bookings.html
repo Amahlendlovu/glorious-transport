@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>Book Your Seat</title>
+</head>
+<body>
+    <div class="form-page">
+        <div class="form-card">
+            <a class="back-link" href="{{ url_for('home') }}">← Back to home</a>
+            <span class="eyebrow">Quick reservation</span>
+            <h2>Book Your Seat</h2>
+            <p>Please complete the form below and we’ll save your place on the church bus.</p>
+
+            <form action="/book" method="POST" class="booking-form">
+                <label class="field">
+                    <span>Full Name</span>
+                    <input type="text" name="name" placeholder="Enter your name" required>
+                </label>
+
+                <label class="field">
+                    <span>Phone Number</span>
+                    <input type="tel" name="phone" placeholder="Enter your phone number" required>
+                </label>
+
+                <label class="field">
+                    <span>Visitor Type</span>
+                    <select name="visitor_type">
+                        <option value="">Select visitor type</option>
+                        <option value="first_time">First-time visitor</option>
+                        <option value="returning">Returning visitor</option>
+                    </select>
+                </label>
+
+                <label class="field">
+                    <span>Payment Method</span>
+                    <select name="payment_method">
+                        <option value="">Leave blank if this is your first visit</option>
+                        <option value="cash">Cash</option>
+                        <option value="card">Card</option>
+                    </select>
+                    <small class="field-note">Note: First-time visitors can leave this blank.</small>
+                </label>
+
+                <button type="submit" class="cta-button form-submit">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
